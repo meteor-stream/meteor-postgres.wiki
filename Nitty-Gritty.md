@@ -1,0 +1,61 @@
+### Types of Methods
+
+There are four types of methods in this ORM. 
+
+* **Statements** may be chained. You must use one (and only one) starter per chain.
+* **Cabooses** may be added to the end of statement chains that end with fetch. 
+* **Queries** override statements and cabooses and may not be combined with anything other than save and fetch.
+* **Data Methods** must be used to save or retrieve data. 
+
+### Tables
+
+**SQL.Collection.createTable**
+
+Parameters: tableObj (req)
+
+_CREATE TABLE field data type constraint_
+
+createtable is required for all SQL collections. Data types and constraints must be passed as keywords.
+
+Data Types:
+* $number -> integer
+* $string -> varchar(255)
+* $json -> json
+* $datetime -> date
+* $float -> decimal
+* $seq -> serial
+* $bool -> boolean
+
+Table Constraints:  
+* $unique -> unique
+* $check -> check*
+* $exclude -> exclude
+* $notnull -> not null
+* $default -> default*
+* $primary -> primary key
+
+*Check and default should be passed as objects inside the field-data type/constraint array. The key is $check or $default and the value would be the check or default value.
+
+**SQL.Collection.dropTable**
+
+Parameters: none
+
+_DROP TABLE table_
+
+Deletes cascade.
+
+### Editing Data
+
+
+
+### Finding Data 
+
+
+
+### Saving and Retrieving Data
+
+All collection methods must be completed with save or fetch. Save makes changes to the database only. Fetch returns data.
+
+**Additional Notes on SQL**
+
+Alter table is not available as you cannot alter tables after data has been inserted. Drop the table and recreate it. 
