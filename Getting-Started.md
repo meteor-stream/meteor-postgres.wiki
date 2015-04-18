@@ -1,6 +1,6 @@
 Welcome to Meteor-Postgres. This document provides a brief introduction to Meteor-Postgres. 
 
-**Creating a SQL Collection**
+**Create a SQL Collection**
 
 In a JS file that's loaded on the client and the server, instantiate your SQL collections.
 
@@ -25,7 +25,7 @@ Next, build your tables.
 
 The createTable function includes save. 
 
-**Inserting Data**
+**Insert Data**
 
 Insert data as an object of field-value pairs. 
 
@@ -35,3 +35,17 @@ Insert data as an object of field-value pairs.
       users1id: user
     })
     .save();
+
+**Update Data**
+
+    tasks.update({
+      id: this.id, 
+      "checked": !this.checked
+    })
+    .where("id = ?", this.id)
+    .save();
+
+**Remove Data**
+
+    tasks.remove().where("id = ?", this.id).save();
+
