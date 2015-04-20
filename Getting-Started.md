@@ -53,3 +53,5 @@ Update data as an object of field-value pairs.
     tasks.remove().where("id = ?", this.id).save();
 
 All database method chains must end with fetch or save.
+
+See [Detailed Database Methods](https://github.com/meteor-stream/meteor-postgres/wiki/Database-Methods) for more info. 
