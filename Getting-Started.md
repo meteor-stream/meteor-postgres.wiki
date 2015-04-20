@@ -52,9 +52,10 @@ All database method chains must end with fetch or save.
     // Publish defines what data you want to be reactive. Your publish statement should look 
     // similar to the data the client selects. 
     tasks.publish('tasks', function(){
-      return tasks.select('tasks.id as id', 'tasks.text', 'tasks.checked', 'tasks.createdat', 'usernames.id as usernamesid', 'usernames.name')
-                  .join(['INNER JOIN'], ["usernamesid"], [["usernames", 'id']])
-    });
+    return tasks.select('tasks.id as id', 'tasks.text', 'tasks.checked', 'tasks.createdat', 'username.id as usernameid', 'username.name')
+       .join(['INNER JOIN'], ["usernameid"], [["username", 'id']])
+       .order('createdat DESC')
+       .limit(100);
 
 **Creating tables on the client**
 
