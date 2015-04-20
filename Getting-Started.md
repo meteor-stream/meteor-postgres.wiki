@@ -8,22 +8,6 @@ In a JS file that's loaded on the client and the server, instantiate your SQL co
     tasks = new SQL.Collection('tasks', connectionString);
     usernames = new SQL.Collection('usernames', connectionString);
 
-Next, build your tables on the client. This code should be in a Meteor.isClient block.
-
-    var taskTable = {
-      id: ['$number'],
-      text: ['$string', '$notnull'],
-      checked: ['$bool'],
-      usersid: ['$number']
-    };
-    tasks.createTable(taskTable);
-
-    var usernamesTable = {
-      id: ['$number'],
-      name: ['$string', '$notnull']
-    };
-    usernames.createTable(usernamesTable);
-
 **Select Data**
 
     var uTasks = tasks.select('tasks.id', 'tasks.text', 'tasks.checked', 'tasks.createdat', 'usernames.name')
@@ -71,6 +55,24 @@ All database method chains must end with fetch or save.
       return tasks.select('tasks.id as id', 'tasks.text', 'tasks.checked', 'tasks.createdat', 'usernames.id as usernamesid', 'usernames.name')
                   .join(['INNER JOIN'], ["usernamesid"], [["usernames", 'id']])
     });
+
+**Creating tables on the client**
+
+This code should be placed so it only runs on the client
+
+    var taskTable = {
+      id: ['$number'],
+      text: ['$string', '$notnull'],
+      checked: ['$bool'],
+      usersid: ['$number']
+    };
+    tasks.createTable(taskTable);
+
+    var usernamesTable = {
+      id: ['$number'],
+      name: ['$string', '$notnull']
+    };
+    usernames.createTable(usernamesTable);
 
 **Creating tables on the Server**
 
