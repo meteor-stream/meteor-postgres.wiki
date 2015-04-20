@@ -1,13 +1,15 @@
-#**Table of Contents**
+###**Table of Contents**
 
 - [Types of Methods](#types)
-- [Interview Outline](#interview-quickref)
-- [Technical Questions](#technical-questions)
-- [Good practices in an Interview](#good-practices)
-- [Their Questions For You](#interviewee-questions)
-- [Receiving Feedback](#student-feedback)
+- [Create Tables](#tables)
+- [Edit Data](#edit-data)
+- [Find Data](#find-data)
+- [Pre-Built Find Methods](#pre-built)
+- [Custom Find Methods](#custom-find)
+- [Data Methods](#data-methods)
+- [Additional Usage Notes](#usage-notes)
 
-# <a name="types"></a> ### Types of Methods
+### <a name="types"></a> Types of Methods
 
 There are four types of methods in this ORM. 
 
@@ -16,7 +18,7 @@ There are four types of methods in this ORM.
 * **Query Methods** override statements and cabooses and may not be combined with anything other than save and fetch.
 * **Data Methods** must be used to save or retrieve data. 
 
-### Tables
+### <a name="tables"></a> Tables
 
 **SQL.Collection.createTable**
 
@@ -55,7 +57,7 @@ _DROP TABLE table_
 
 Deletes cascade.
 
-### Editing Data
+### <a name="edit-data"></a> Editing Data
 
 **SQL.Collection.insert**
 
@@ -80,9 +82,9 @@ _DELETE FROM table_
 
 If not chained with where, will delete all rows in the table.
 
-### Finding Data 
+### <a name="find-data"></a> Finding Data 
 
-#### Pre-Built Find Methods
+#### <a name="pre-built"></a> Pre-Built Find Methods
 
 **SQL.Collection.findOne**
 
@@ -114,7 +116,7 @@ Parameters: limit (optional, default is 1)
 
 _SELECT * FROM table LIMIT 1;_
 
-#### Custom Find Methods
+#### <a name="custom-find"></a>  Custom Find Methods
 
 **SQL.Collection.select**
 
@@ -167,13 +169,11 @@ Parameters: fields
 
 _GROUP BY fields_
 
-### Saving and Retrieving Data
+### <a name="data-methods"></a> Saving and Retrieving Data
 
 All collection methods must be completed with save or fetch. Save makes changes to the database only. Fetch returns data.
 
-
-
-**Additional Notes on SQL**
+<a name="usage-notes"></a> **Additional Notes on SQL**
 
 * Alter table is not available as you cannot alter tables after data has been inserted. Drop the table and recreate it. 
 * Underscores are not permitted in table or field names. 
