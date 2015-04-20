@@ -2,9 +2,9 @@
 
 There are four types of methods in this ORM. 
 
-* **Statements** may be chained. You must use one (and only one) starter per chain.
-* **Cabooses** may be added to the end of statement chains that end with fetch. 
-* **Queries** override statements and cabooses and may not be combined with anything other than save and fetch.
+* **Statement Methods** may be chained. You must use one (and only one) starter per chain.
+* **Caboose Methods** may be added to the end of statement chains that end with fetch. 
+* **Query Methods** override statements and cabooses and may not be combined with anything other than save and fetch.
 * **Data Methods** must be used to save or retrieve data. 
 
 ### Tables
