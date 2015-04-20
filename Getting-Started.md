@@ -70,7 +70,7 @@ All database method chains must end with fetch or save.
     tasks.publish('tasks', function(){
       return tasks.select('tasks.id as id', 'tasks.text', 'tasks.checked', 'tasks.createdat', 'usernames.id as usernamesid', 'usernames.name')
                   .join(['INNER JOIN'], ["usernamesid"], [["usernames", 'id']])
-     });
+    });
 
 
 
