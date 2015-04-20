@@ -166,4 +166,5 @@ All collection methods must be completed with save or fetch. Save makes changes 
 
 **Additional Notes on SQL**
 
-Alter table is not available as you cannot alter tables after data has been inserted. Drop the table and recreate it. 
+* Alter table is not available as you cannot alter tables after data has been inserted. Drop the table and recreate it. 
+* Underscores are not permitted in table or field names. 
