@@ -13,7 +13,6 @@ In a JS file that's loaded on the client and the server, instantiate your SQL co
     var uTasks = tasks.select('tasks.id', 'tasks.text', 'tasks.checked', 'tasks.createdat', 'usernames.name')
                       .join(['OUTER JOIN'], ['usernamesid'], [['usernames', ['id']]])
                       .where("usernames.name = ?", newUser)
-                      .limit(100)
                       .fetch();
 
 **Insert Data**
