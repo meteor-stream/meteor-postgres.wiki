@@ -5,8 +5,8 @@ Welcome to Meteor-Postgres. This document provides a brief introduction to Meteo
 In a JS file that's loaded on the client and the server, instantiate your SQL collections.
 
     var connectionString = 'postgres://username:password@localhost/database';
-    Tasks = new SQL.Collection('tasks', connectionString);
-    Usernames = new SQL.Collection('usernames', connectionString);
+    tasks = new SQL.Collection('tasks', connectionString);
+    usernames = new SQL.Collection('usernames', connectionString);
 
 Next, build your tables. 
 
@@ -18,13 +18,11 @@ Next, build your tables.
     };
     tasks.createTable(taskTable);
 
-    var usersTable = {
+    var usernamesTable = {
       id: ['$number'],
       name: ['$string', '$notnull']
     };
-    users.createTable(usersTable);
-
-The createTable function includes save. 
+    usernames.createTable(usernamesTable);
 
 **Insert Data**
 
@@ -50,7 +48,9 @@ Update data as an object of field-value pairs.
 
 **Remove Data**
 
-    tasks.remove().where("id = ?", this.id).save();
+    tasks.remove()
+    .where("id = ?", this.id)
+    .save();
 
 All database method chains must end with fetch or save.
 
