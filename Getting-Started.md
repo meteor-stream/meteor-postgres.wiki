@@ -4,6 +4,7 @@ Welcome to Meteor-Postgres. This document provides a brief introduction to Meteo
 
 In a JS file that's loaded on the client and the server, instantiate your SQL collections.
 
+    var connectionString = 'postgres://username:password@localhost/database';
     Tasks = new SQL.Collection('tasks', connectionString);
     Users = new SQL.Collection('users', connectionString);
 
@@ -13,7 +14,7 @@ Next, build your tables.
       id: ['$number'],
       text: ['$string', '$notnull'],
       checked: ['$bool'],
-      users1id: ['$number']
+      usersid: ['$number']
     };
     tasks.createTable(taskTable);
 
@@ -32,7 +33,7 @@ Insert data as an object of field-value pairs.
     tasks.insert({
       text:text,
       checked:false,
-      users1id: user
+      usersid: user
     })
     .save();
 
