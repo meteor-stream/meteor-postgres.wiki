@@ -1,4 +1,13 @@
-### Types of Methods
+#**Table of Contents**
+
+- [Types of Methods](#types)
+- [Interview Outline](#interview-quickref)
+- [Technical Questions](#technical-questions)
+- [Good practices in an Interview](#good-practices)
+- [Their Questions For You](#interviewee-questions)
+- [Receiving Feedback](#student-feedback)
+
+# <a name="types"></a> ### Types of Methods
 
 There are four types of methods in this ORM. 
 
