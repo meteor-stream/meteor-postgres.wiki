@@ -8,7 +8,7 @@ In a JS file that's loaded on the client and the server, instantiate your SQL co
     tasks = new SQL.Collection('tasks', connectionString);
     usernames = new SQL.Collection('usernames', connectionString);
 
-Next, build your tables. 
+Next, build your tables on the client. This code should be in a Meteor.isClient block.
 
     var taskTable = {
       id: ['$number'],
@@ -73,5 +73,10 @@ All database method chains must end with fetch or save.
     });
 
 **Creating tables on the Server**
+Tables created on the client are not persistent and will need to be recreated each time the code runs. They will automatically be populated with data from the server-side database, but the first time you run the code you will need to create tables on the server-side database (Postgres). This can be done though interfaces like PGAdmin, we have created helper functions for convenience. These functions will throw non-breaking errors if they run and the tables already exist. 
+
+    tasks.createTable({text: ['$string'], checked: ["$bool", {$default: false}]}).save();
+    usernames.createTable({name: ['$string']}).save();
+    tasks.createRelationship('usernames', '$onetomany').save();
 
 See [Detailed Database Methods](https://github.com/meteor-stream/meteor-postgres/wiki/Database-Methods) for more info. 
