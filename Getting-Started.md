@@ -6,7 +6,7 @@ In a JS file that's loaded on the client and the server, instantiate your SQL co
 
     var connectionString = 'postgres://username:password@localhost/database';
     Tasks = new SQL.Collection('tasks', connectionString);
-    Users = new SQL.Collection('users', connectionString);
+    Usernames = new SQL.Collection('usernames', connectionString);
 
 Next, build your tables. 
 
