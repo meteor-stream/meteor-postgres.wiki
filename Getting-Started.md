@@ -63,6 +63,7 @@ Update data as an object of field-value pairs.
 All database method chains must end with fetch or save.
 
 **Publishing for reactive data**
+`
     // Must be run on the server
     // Publish defines what data you want to be reactive. Your publish statement should look 
     // similar to the data the client selects. 
