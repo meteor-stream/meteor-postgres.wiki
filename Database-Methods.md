@@ -11,7 +11,8 @@ There are four types of methods in this ORM.
 
 **SQL.Collection.createTable**
 
-Parameters: tableObj (req)
+Type: Query Method
+Parameters: tableObj (field, [data type, constraints])
 
 _CREATE TABLE field data type constraint_
 
@@ -38,6 +39,7 @@ Table Constraints:
 
 **SQL.Collection.dropTable**
 
+Type: Query Method
 Parameters: none
 
 _DROP TABLE table_
@@ -46,7 +48,19 @@ Deletes cascade.
 
 ### Editing Data
 
+**SQL.Collection.insert**
 
+Type: Query Method
+Parameters: insertObj (field, value)
+
+_SQL: INSERT INTO table (fields) VALUES (values)_
+
+**SQL.Collection.update**
+
+Type: Statement Starter Method
+Parameters: updateObj (field, value)
+
+_UPDATE table SET (fields) = (values)_
 
 ### Finding Data 
 
