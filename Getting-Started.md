@@ -73,7 +73,8 @@ All database method chains must end with fetch or save.
     });
 
 **Creating tables on the Server**
-Tables created on the client are not persistent and will need to be recreated each time the code runs. They will automatically be populated with data from the server-side database, but the first time you run the code you will need to create tables on the server-side database (Postgres). This can be done though interfaces like PGAdmin, we have created helper functions for convenience. These functions will throw non-breaking errors if they run and the tables already exist. 
+
+Tables created on the client are not persistent and will need to be recreated each time the code runs. They will automatically be populated with data from the server-side database, but the first time you run the code you will need to create tables on the server-side database (Postgres). This can be done though interfaces like PGAdmin, and we have created helper functions for convenience. These functions will throw non-breaking errors if they run and the tables already exist. 
 
     tasks.createTable({text: ['$string'], checked: ["$bool", {$default: false}]}).save();
     usernames.createTable({name: ['$string']}).save();
