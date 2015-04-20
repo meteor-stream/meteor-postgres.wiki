@@ -6,7 +6,7 @@
 - [Find Data](#find-data)
 - [Pre-Built Find Methods](#pre-built)
 - [Custom Find Methods](#custom-find)
-- [Data Methods](#data-methods)
+- [Saving and Retrieving Data](#data-methods)
 - [Additional Usage Notes](#usage-notes)
 
 ### <a name="types"></a> Types of Methods
@@ -173,7 +173,7 @@ _GROUP BY fields_
 
 All collection methods must be completed with save or fetch. Save makes changes to the database only. Fetch returns data.
 
-<a name="usage-notes"></a> **Additional Notes on SQL**
+### <a name="usage-notes"></a> **Additional Notes on SQL**
 
 * Alter table is not available as you cannot alter tables after data has been inserted. Drop the table and recreate it. 
 * Underscores are not permitted in table or field names. 
