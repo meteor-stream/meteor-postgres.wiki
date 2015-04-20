@@ -39,6 +39,8 @@ Insert data as an object of field-value pairs.
 
 **Update Data**
 
+Update data as an object of field-value pairs. 
+
     tasks.update({
       id: this.id, 
       "checked": !this.checked
@@ -50,3 +52,4 @@ Insert data as an object of field-value pairs.
 
     tasks.remove().where("id = ?", this.id).save();
 
+All database method chains must end with fetch or save.
