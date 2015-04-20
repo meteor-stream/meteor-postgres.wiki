@@ -24,6 +24,14 @@ Next, build your tables.
     };
     usernames.createTable(usernamesTable);
 
+**Select Data**
+
+    var uTasks = tasks.select('tasks.id', 'tasks.text', 'tasks.checked', 'tasks.createdat', 'usernames.name')
+                      .join(['OUTER JOIN'], ['usernamesid'], [['usernames', ['id']]])
+                      .where("usernames.name = ?", newUser)
+                      .limit(100)
+                      .fetch();
+
 **Insert Data**
 
 Insert data as an object of field-value pairs. 
@@ -53,5 +61,16 @@ Update data as an object of field-value pairs.
     .save();
 
 All database method chains must end with fetch or save.
+
+**Publishing for reactive data**
+// Must be run on the server
+// Publish defines what data you want to be reactive. Your publish statement should look 
+// similar to the data the client selects. 
+    tasks.publish('tasks', function(){
+      return tasks.select('tasks.id as id', 'tasks.text', 'tasks.checked', 'tasks.createdat', 'usernames.id as usernamesid', 'usernames.name')
+                  .join(['INNER JOIN'], ["usernamesid"], [["usernames", 'id']])
+     });
+
+
 
 See [Detailed Database Methods](https://github.com/meteor-stream/meteor-postgres/wiki/Database-Methods) for more info. 
