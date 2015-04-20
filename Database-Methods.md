@@ -130,6 +130,34 @@ Parameters: command string (with ?'s for values), values as separate arguments
 
 _WHERE field operator comparator, WHERE field1 operator1 comparator1 AND/OR field2 operator2 comparator2_
 
+**SQL.Collection.order**
+
+Type: Caboose Method <br/>
+Parameters: fields (can include DESC at end of string, defaults to ASC)
+
+_ORDER BY fields_
+
+**SQL.Collection.limit**
+
+Type: Caboose Method <br/>
+Parameters: limit 
+
+_LIMIT 1_
+
+**SQL.Collection.offset**
+
+Type: Caboose Method <br/>
+Parameters: offset
+
+_OFFSET 10_
+
+**SQL.Collection.group**
+
+Type: Caboose Method <br/>
+Parameters: fields 
+
+_GROUP BY fields_
+
 ### Saving and Retrieving Data
 
 All collection methods must be completed with save or fetch. Save makes changes to the database only. Fetch returns data.
