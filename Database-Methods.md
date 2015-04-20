@@ -39,7 +39,7 @@ Table Constraints:
 
 **SQL.Collection.dropTable**
 
-Type: Query Method
+Type: Query Method <br/>
 Parameters: none
 
 _DROP TABLE table_
@@ -50,25 +50,91 @@ Deletes cascade.
 
 **SQL.Collection.insert**
 
-Type: Query Method
+Type: Query Method <br/>
 Parameters: insertObj (field, value)
 
 _SQL: INSERT INTO table (fields) VALUES (values)_
 
 **SQL.Collection.update**
 
-Type: Statement Starter Method
+Type: Statement Starter Method <br/>
 Parameters: updateObj (field, value)
 
 _UPDATE table SET (fields) = (values)_
 
+**SQL.Collection.remove**
+
+Type: Statement Starter Method <br/>
+Parameters: none
+
+_DELETE FROM table_
+
+If not chained with where, will delete all rows in the table.
+
 ### Finding Data 
 
+#### Pre-Built Find Methods
 
+**SQL.Collection.findOne**
+
+Type: Query Method <br/>
+Parameters: id (optional)
+
+_SELECT * FROM table WHERE table.id = id LIMIT 1; SELECT * FROM table LIMIT 1;_
+
+If no parameters provided, will return one random result.
+
+**SQL.Collection.first**
+
+Type: Query Method <br/>
+Parameters: limit (optional, default is 1)
+
+_SELECT * FROM table ORDER BY table.id ASC LIMIT 1;_
+
+**SQL.Collection.last**
+
+Type: Query Method <br/>
+Parameters: limit (optional, default is 1)
+
+_SELECT * FROM table ORDER BY table.id DESC LIMIT 1;_
+
+**SQL.Collection.take**
+
+Type: Query Method <br/>
+Parameters: limit (optional, default is 1)
+
+_SELECT * FROM table LIMIT 1;_
+
+#### Custom Find Methods
+
+**SQL.Collection.select**
+
+Type: Statement Starter Method <br/>
+Parameters: fields (optional)
+
+_SELECT fields FROM table, SELECT * FROM table_
+
+If no parameters provided, will return all fields.
+
+**SQL.Collection.join**
+
+Type: Statement Method <br/>
+Parameters: join type, fields (array), join table
+
+_JOIN TYPE joinTable ON field = field_
+
+**SQL.Collection.where**
+
+Type: Statement Method <br/>
+Parameters: command string (with ?'s for values), values as separate arguments
+
+_WHERE field operator comparator, WHERE field1 operator1 comparator1 AND/OR field2 operator2 comparator2_
 
 ### Saving and Retrieving Data
 
 All collection methods must be completed with save or fetch. Save makes changes to the database only. Fetch returns data.
+
+
 
 **Additional Notes on SQL**
 
