@@ -72,6 +72,6 @@ All database method chains must end with fetch or save.
                   .join(['INNER JOIN'], ["usernamesid"], [["usernames", 'id']])
     });
 
-
+**Creating tables on the Server**
 
 See [Detailed Database Methods](https://github.com/meteor-stream/meteor-postgres/wiki/Database-Methods) for more info. 
