@@ -53,7 +53,7 @@ Table Constraints:
 Type: Query Method <br/>
 Parameters: none
 
-_DROP TABLE table_
+    _DROP TABLE table_
 
 Deletes cascade.
 
@@ -64,21 +64,21 @@ Deletes cascade.
 Type: Query Method <br/>
 Parameters: insertObj (field, value)
 
-_SQL: INSERT INTO table (fields) VALUES (values)_
+    _SQL: INSERT INTO table (fields) VALUES (values)_
 
 **SQL.Collection.update**
 
 Type: Statement Starter Method <br/>
 Parameters: updateObj (field, value)
 
-_UPDATE table SET (fields) = (values)_
+    _UPDATE table SET (fields) = (values)_
 
 **SQL.Collection.remove**
 
 Type: Statement Starter Method <br/>
 Parameters: none
 
-_DELETE FROM table_
+    _DELETE FROM table_
 
 If not chained with where, will delete all rows in the table.
 
@@ -91,7 +91,7 @@ If not chained with where, will delete all rows in the table.
 Type: Query Method <br/>
 Parameters: id (optional)
 
-_SELECT * FROM table WHERE table.id = id LIMIT 1; SELECT * FROM table LIMIT 1;_
+    _SELECT * FROM table WHERE table.id = id LIMIT 1; SELECT * FROM table LIMIT 1;_
 
 If no parameters provided, will return one random result.
 
@@ -100,21 +100,21 @@ If no parameters provided, will return one random result.
 Type: Query Method <br/>
 Parameters: limit (optional, default is 1)
 
-_SELECT * FROM table ORDER BY table.id ASC LIMIT 1;_
+    _SELECT * FROM table ORDER BY table.id ASC LIMIT 1;_
 
 **SQL.Collection.last**
 
 Type: Query Method <br/>
 Parameters: limit (optional, default is 1)
 
-_SELECT * FROM table ORDER BY table.id DESC LIMIT 1;_
+    _SELECT * FROM table ORDER BY table.id DESC LIMIT 1;_
 
 **SQL.Collection.take**
 
 Type: Query Method <br/>
 Parameters: limit (optional, default is 1)
 
-_SELECT * FROM table LIMIT 1;_
+    _SELECT * FROM table LIMIT 1;_
 
 #### <a name="custom-find"></a>  Custom Find Methods
 
@@ -123,7 +123,7 @@ _SELECT * FROM table LIMIT 1;_
 Type: Statement Starter Method <br/>
 Parameters: fields (optional)
 
-_SELECT fields FROM table, SELECT * FROM table_
+    _SELECT fields FROM table, SELECT * FROM table_
 
 If no parameters provided, will return all fields.
 
@@ -132,42 +132,42 @@ If no parameters provided, will return all fields.
 Type: Statement Method <br/>
 Parameters: join type, fields (array), join table
 
-_JOIN TYPE joinTable ON field = field_
+    _JOIN TYPE joinTable ON field = field_
 
 **SQL.Collection.where**
 
 Type: Statement Method <br/>
 Parameters: command string (with ?'s for values), values as separate arguments
 
-_WHERE field operator comparator, WHERE field1 operator1 comparator1 AND/OR field2 operator2 comparator2_
+    _WHERE field operator comparator, WHERE field1 operator1 comparator1 AND/OR field2 operator2 comparator2_
 
 **SQL.Collection.order**
 
 Type: Caboose Method <br/>
 Parameters: fields (can include DESC at end of string, defaults to ASC)
 
-_ORDER BY fields_
+    _ORDER BY fields_
 
 **SQL.Collection.limit**
 
 Type: Caboose Method <br/>
 Parameters: limit 
 
-_LIMIT 1_
+    _LIMIT 1_
 
 **SQL.Collection.offset**
 
 Type: Caboose Method <br/>
 Parameters: offset
 
-_OFFSET 10_
+    _OFFSET 10_
 
 **SQL.Collection.group**
 
 Type: Caboose Method <br/>
 Parameters: fields 
 
-_GROUP BY fields_
+    _GROUP BY fields_
 
 ### <a name="data-methods"></a> Saving and Retrieving Data
 
