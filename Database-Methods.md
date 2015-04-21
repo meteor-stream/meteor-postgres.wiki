@@ -7,6 +7,7 @@
 - [Pre-Built Find Methods](#pre-built)
 - [Custom Find Methods](#custom-find)
 - [Saving and Retrieving Data](#data-methods)
+- [Details on Joins](#joins)
 - [Additional Usage Notes](#usage-notes)
 
 ### <a name="types"></a> Types of Methods
@@ -53,7 +54,7 @@ Table Constraints:
 Type: Query Method <br/>
 Parameters: none
 
-    _DROP TABLE table_
+_DROP TABLE table_
 
 Deletes cascade.
 
@@ -64,21 +65,21 @@ Deletes cascade.
 Type: Query Method <br/>
 Parameters: insertObj (field, value)
 
-    _SQL: INSERT INTO table (fields) VALUES (values)_
+_SQL: INSERT INTO table (fields) VALUES (values)_
 
 **SQL.Collection.update**
 
 Type: Statement Starter Method <br/>
 Parameters: updateObj (field, value)
 
-    _UPDATE table SET (fields) = (values)_
+_UPDATE table SET (fields) = (values)_
 
 **SQL.Collection.remove**
 
 Type: Statement Starter Method <br/>
 Parameters: none
 
-    _DELETE FROM table_
+_DELETE FROM table_
 
 If not chained with where, will delete all rows in the table.
 
@@ -91,7 +92,7 @@ If not chained with where, will delete all rows in the table.
 Type: Query Method <br/>
 Parameters: id (optional)
 
-    _SELECT * FROM table WHERE table.id = id LIMIT 1; SELECT * FROM table LIMIT 1;_
+_SELECT * FROM table WHERE table.id = id LIMIT 1; SELECT * FROM table LIMIT 1;_
 
 If no parameters provided, will return one random result.
 
@@ -100,21 +101,21 @@ If no parameters provided, will return one random result.
 Type: Query Method <br/>
 Parameters: limit (optional, default is 1)
 
-    _SELECT * FROM table ORDER BY table.id ASC LIMIT 1;_
+_SELECT * FROM table ORDER BY table.id ASC LIMIT 1;_
 
 **SQL.Collection.last**
 
 Type: Query Method <br/>
 Parameters: limit (optional, default is 1)
 
-    _SELECT * FROM table ORDER BY table.id DESC LIMIT 1;_
+_SELECT * FROM table ORDER BY table.id DESC LIMIT 1;_
 
 **SQL.Collection.take**
 
 Type: Query Method <br/>
 Parameters: limit (optional, default is 1)
 
-    _SELECT * FROM table LIMIT 1;_
+_SELECT * FROM table LIMIT 1;_
 
 #### <a name="custom-find"></a>  Custom Find Methods
 
@@ -123,7 +124,7 @@ Parameters: limit (optional, default is 1)
 Type: Statement Starter Method <br/>
 Parameters: fields (optional)
 
-    _SELECT fields FROM table, SELECT * FROM table_
+_SELECT fields FROM table, SELECT * FROM table_
 
 If no parameters provided, will return all fields.
 
@@ -132,46 +133,129 @@ If no parameters provided, will return all fields.
 Type: Statement Method <br/>
 Parameters: join type, fields (array), join table
 
-    _JOIN TYPE joinTable ON field = field_
+_JOIN TYPE joinTable ON field = field_
 
 **SQL.Collection.where**
 
 Type: Statement Method <br/>
 Parameters: command string (with ?'s for values), values as separate arguments
 
-    _WHERE field operator comparator, WHERE field1 operator1 comparator1 AND/OR field2 operator2 comparator2_
+_WHERE field operator comparator, WHERE field1 operator1 comparator1 AND/OR field2 operator2 comparator2_
 
 **SQL.Collection.order**
 
 Type: Caboose Method <br/>
 Parameters: fields (can include DESC at end of string, defaults to ASC)
 
-    _ORDER BY fields_
+_ORDER BY fields_
 
 **SQL.Collection.limit**
 
 Type: Caboose Method <br/>
 Parameters: limit 
 
-    _LIMIT 1_
+_LIMIT 1_
 
 **SQL.Collection.offset**
 
 Type: Caboose Method <br/>
 Parameters: offset
 
-    _OFFSET 10_
+_OFFSET 10_
 
 **SQL.Collection.group**
 
 Type: Caboose Method <br/>
 Parameters: fields 
 
-    _GROUP BY fields_
+_GROUP BY fields_
 
 ### <a name="data-methods"></a> Saving and Retrieving Data
 
 All collection methods must be completed with save or fetch. Save makes changes to the database only. Fetch returns data.
+
+### <a name="joins"></a> Details on Joins
+
+There are currently two ways to handle joins. The first one is to do it server side:
+
+      tasks.publish('tasks', function(){
+        return tasks.select('tasks.id as id', 'tasks.text', 'tasks.checked', 'tasks.createdat', 'username.id as usernameid', 'username.name')
+                    .join(['INNER JOIN'], ["usernameid"], [["username", 'id']])
+                    .order('createdat DESC')
+                    .limit(100);
+      });
+
+
+In this method your client side tasks table would look like this:
+
+      var taskTable = {
+        id: ['$number'],
+        text: ['$string', '$notnull'],
+        checked: ['$bool'],
+        usernameid: ['$number']
+        name: ['$string']
+      };
+
+The data on the client side is a flat view, and so the select statement would look like this:
+
+     return tasks.select('id', 'text', 'checked', 'createdat', 'name', 'usernameid')
+       .where("name = ?", newUser)
+       .fetch();
+
+This gives you the benefit of having all of your data in one place on the client side, without needing to have any
+repeat data on the server. In order to use this implementation, when doing an insert you need to differentiate between
+the data present on the client and not on the server. In this case it would be name. This is how it should look like:
+
+        var text = event.target.text.value;
+        var user = event.target.user.value;
+        tasks.insert({
+          text:text,
+          checked:false,
+          usernameid: user.id
+        }, {name: user.name}).save();
+
+The second method is to implement the join client side. You have to seperatly publish the 2 tables you are joining.
+
+    tasks.publish('tasks', function(){
+      return tasks.select('id', 'text', 'checked', 'createdat', 'usernameid')
+                  .order('createdat DESC')
+                  .limit(100);
+    });
+
+    username.publish('username', function(){
+      return username.select('id', 'name')
+                     .order('createdat DESC')
+                     .limit(100);
+    });
+
+You select client side tables would look like this:
+
+      var taskTable = {
+        id: ['$number'],
+        text: ['$string', '$notnull'],
+        checked: ['$bool'],
+        usernameid: ['$number']
+      };
+
+      tasks.createTable(taskTable);
+
+      var usersTable = {
+        id: ['$number'],
+        name: ['$string', '$notnull']
+      };
+      username.createTable(usersTable);
+
+And your select statement would look like this.
+
+     return tasks.select('tasks.id', 'tasks.text', 'tasks.checked', 'tasks.createdat', 'username.name')
+       .join(['OUTER JOIN'], ['usernameid'], [['username', ['id']]])
+       .where("name = ?", newUser)
+       .fetch();
+
+In this method when doing any insertions or deletions you do not need to specify what data is being saved on the client
+and what data is being save on the server. Please note that client side joins currently has an issue with inner join
+so we recommend using outer join whenever possible. This is a limitation of alasql, a package we are relying on.
+
 
 ### <a name="usage-notes"></a> **Additional Notes on SQL**
 
