@@ -185,6 +185,7 @@ There are currently two ways to handle joins. The first one is to do it server s
                     .limit(100);
       });
 
+_SELECT tasks.id as id, tasks.text, tasks.checked, tasks.createdat, username.id as usernameid, username.name FROM tasks INNER JOIN username on usernameid ORDER BY createdat DESC LIMIT 100;_
 
 In this method your client side tasks table would look like this:
 
@@ -201,6 +202,8 @@ The data on the client side is a flat view, and so the select statement would lo
      return tasks.select('id', 'text', 'checked', 'createdat', 'name', 'usernameid')
        .where("name = ?", newUser)
        .fetch();
+
+_SELECT id, text, checked, createdat, name, usernameid FROM task WHERE name = someUsername;_
 
 This gives you the benefit of having all of your data in one place on the client side, without needing to have any
 repeat data on the server. In order to use this implementation, when doing an insert you need to differentiate between
