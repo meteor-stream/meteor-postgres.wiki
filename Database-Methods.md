@@ -138,7 +138,7 @@ _JOIN TYPE joinTable ON field = field_
 **SQL.Collection.where**
 
 Type: Statement Method <br/>
-Parameters: command string (with ?'s for values), values as separate arguments
+Parameters: command string (with ?'s for values), values as separate arguments, if an array is passed as a value it will be treated as a where..in (values in array) statement
 
 _WHERE field operator comparator, WHERE field1 operator1 comparator1 AND/OR field2 operator2 comparator2_
 
