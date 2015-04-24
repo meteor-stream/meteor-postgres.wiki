@@ -2,11 +2,14 @@ Welcome to Meteor-Postgres. This document provides a brief introduction to Meteo
 
 **Create a SQL Collection**
 
+Please set your environmental variable POSTGRES to your connection string. It should look like this:
+
+	POSTGRES=postgres://username:password@localhost/database
+
 In a JS file that's loaded on the client and the server, instantiate your SQL collections.
 
-    var connectionString = 'postgres://username:password@localhost/database';
-    tasks = new SQL.Collection('tasks', connectionString);
-    usernames = new SQL.Collection('usernames', connectionString);
+    tasks = new SQL.Collection('tasks');
+    usernames = new SQL.Collection('usernames');
 
 **Setting up server**
 The following code should run inside:
