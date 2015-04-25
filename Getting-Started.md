@@ -19,7 +19,7 @@ The following code should run inside:
 
 **Creating tables on the Server**
 
-Tables created on the client are not persistent and will need to be recreated each time the code runs. They will automatically be populated with data from the server-side database, but the first time you run the code you will need to create tables on the server-side database (Postgres). For this we have created helper functions. Please use these functions to create tables and relationships, since they are required in order to add the proper NOTIFY functions to the tables. These functions will throw non-breaking errors if they run and the tables already exist. Also please do not user any underscores("_") on your column names, or they will have naming conflicts in miniSQL.
+Tables created on the client are not persistent and will need to be recreated each time the code runs. They will automatically be populated with data from the server-side database, but the first time you run the code you will need to create tables on the server-side database (Postgres). For this we have created helper functions. Please use these functions to create tables and relationships, since they are required in order to add the proper NOTIFY functions to the tables. These functions will throw non-breaking errors if they run and the tables already exist. Also please do not use any underscores("_") on your column names, or they will have naming conflicts in miniSQL.
 
     tasks.createTable({text: ['$string'], checked: ["$bool", {$default: false}]}).save();
     usernames.createTable({name: ['$string']}).save();
