@@ -4,7 +4,8 @@ Welcome to Meteor-Postgres. This document provides a brief introduction to Meteo
 
 Please set your environmental variable POSTGRES to your connection string. It should look like this:
 
-	POSTGRES=postgres://username:password@localhost/database
+	MP_POSTGRES=postgres://username:password@localhost/database
+        // alternatively env var can be DATABASE_URL 
 
 In a JS file that's loaded on the client and the server, instantiate your SQL collections.
 
