@@ -140,7 +140,8 @@ _JOIN TYPE joinTable ON field = field_
 Type: Statement Method <br/>
 Parameters: command string (with ?'s for values), values as separate arguments, if an array is passed as a value it will be treated as a where..in (values in array) statement
 
-_WHERE field operator comparator, WHERE field1 operator1 comparator1 AND/OR field2 operator2 comparator2_
+_WHERE field operator comparator, WHERE field1 operator1 comparator1 AND/OR field2 operator2 comparator2, 
+WHERE field IN (value_set)_
 
 **SQL.Collection.order**
 
