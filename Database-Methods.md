@@ -28,7 +28,7 @@ Parameters: tableObj (field, [data type, constraints])
 
 _CREATE TABLE field data type constraint_
 
-createtable is required for all SQL collections. Data types and constraints must be passed as keywords.
+The **createTable** method is required for all SQL collections. Data types and constraints must be passed as keywords.
 
 Data Types:
 * $number -> integer
@@ -81,7 +81,7 @@ Parameters: none
 
 _DELETE FROM table_
 
-If not chained with where, will delete all rows in the table.
+If not chained with **where**, will delete all rows in the table.
 
 ### <a name="find-data"></a> Finding Data 
 
@@ -173,11 +173,11 @@ _GROUP BY fields_
 
 ### <a name="data-methods"></a> Saving and Retrieving Data
 
-All collection methods must be completed with save or fetch. Save makes changes to the database only. Fetch returns data.
+All collection methods must be completed with **save** or fetch. **Save** makes changes to the database only. Fetch returns data.
 
 ### <a name="joins"></a> Details on Joins
 
-There are currently two ways to handle joins. The first one is to do it server side:
+There are currently two ways to handle joins. The first one is to do it server-side:
 
       tasks.publish('tasks', function(){
         return tasks.select('tasks.id as id', 'tasks.text', 'tasks.checked', 'tasks.createdat', 'username.id as usernameid', 'username.name')
@@ -188,7 +188,7 @@ There are currently two ways to handle joins. The first one is to do it server s
 
 _SELECT tasks.id as id, tasks.text, tasks.checked, tasks.createdat, username.id as usernameid, username.name FROM tasks INNER JOIN username on usernameid ORDER BY createdat DESC LIMIT 100;_
 
-In this method your client side tasks table would look like this:
+In this method, your client side tasks table would look like this:
 
       var taskTable = {
         id: ['$number'],
@@ -198,7 +198,7 @@ In this method your client side tasks table would look like this:
         name: ['$string']
       };
 
-The data on the client side is a flat view, and so the select statement would look like this:
+The data on the client side is a flat view, and so the **select** statement would look like this:
 
      return tasks.select('id', 'text', 'checked', 'createdat', 'name', 'usernameid')
        .where("name = ?", newUser)
@@ -206,9 +206,8 @@ The data on the client side is a flat view, and so the select statement would lo
 
 _SELECT id, text, checked, createdat, name, usernameid FROM task WHERE name = someUsername;_
 
-This gives you the benefit of having all of your data in one place on the client side, without needing to have any
-repeat data on the server. In order to use this implementation, when doing an insert you need to differentiate between
-the data present on the client and not on the server. In this case it would be name. This is how it should look like:
+This gives you the benefit of having all of your data in one place on the client side, reducing data redundancy. In order to use this implementation, when doing an insert you need to differentiate between
+the data present on the client and not on the server. In this case it would be name. This is what it should look like:
 
         var text = event.target.text.value;
         var user = event.target.user.value;
@@ -218,7 +217,7 @@ the data present on the client and not on the server. In this case it would be n
           usernameid: user.id
         }, {name: user.name}).save();
 
-The second method is to implement the join client side. You have to seperatly publish the 2 tables you are joining.
+The second method is to implement the join client-side. You have to seperatly publish the 2 tables you are joining.
 
     tasks.publish('tasks', function(){
       return tasks.select('id', 'text', 'checked', 'createdat', 'usernameid')
@@ -232,7 +231,7 @@ The second method is to implement the join client side. You have to seperatly pu
                      .limit(100);
     });
 
-You select client side tables would look like this:
+Your **select** client-side tables would look like this:
 
       var taskTable = {
         id: ['$number'],
@@ -249,19 +248,18 @@ You select client side tables would look like this:
       };
       username.createTable(usersTable);
 
-And your select statement would look like this.
+And your **select** statement would look like this:
 
      return tasks.select('tasks.id', 'tasks.text', 'tasks.checked', 'tasks.createdat', 'username.name')
        .join(['OUTER JOIN'], ['usernameid'], [['username', ['id']]])
        .where("name = ?", newUser)
        .fetch();
 
-In this method when doing any insertions or deletions you do not need to specify what data is being saved on the client
-and what data is being save on the server. Please note that client side joins currently has an issue with inner join
-so we recommend using outer join whenever possible. This is a limitation of alasql, a package we are relying on.
+When inserting or deleting, you do not need to specify what data is being saved on the client versus the server. Please note that client-side joins currently have an issue with **inner join**
+so we recommend using **outer join** whenever possible. This is a limitation of [AlaSQL](https://github.com/agershun/alasql/issues/140), a package we are relying on.
 
 
 ### <a name="usage-notes"></a> **Additional Notes on SQL**
 
-* Alter table is not available as you cannot alter tables after data has been inserted. Drop the table and recreate it. 
+* **Alter table** is not available as you cannot alter tables after data has been inserted. Drop the table and recreate it. 
 * Underscores are not permitted in table or field names. 
